@@ -43,14 +43,6 @@ docker compose up -d
 
 Migrations run on start and are not reversible, so tracking `latest` means each pull can change your database schema. Take a dump first, or set `TALQO_VERSION` to a specific tag to control exactly when that happens.
 
-After backing up and starting the updated PostgreSQL image, update `vector` in the existing `talqo` database. Talqo's startup migration only creates the extension when it is missing.
-
-```sh
-docker compose exec postgres psql -U talqo -d talqo -v ON_ERROR_STOP=1 \
-  -c 'ALTER EXTENSION vector UPDATE;' \
-  -c "SELECT extversion FROM pg_extension WHERE extname = 'vector';"
-```
-
 ## Gotchas
 
 - **Never `docker compose down -v`.** That deletes both named volumes: Postgres data and uploaded files. Remove the app and Postgres volumes by name if you must.
