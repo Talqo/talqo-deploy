@@ -23,7 +23,7 @@ existingSecret: ""
 postgresql:
   enabled: true
   image:
-    digest: sha256:ec3840dfcf0caf786877a67d83bc3ebb0c042fd92445c062ec89c51245290942
+    digest: sha256:c5c2e2bddd4547517ad9c67eea9ac60066b259b56402ba40d162182ab552b442
   auth:
     enablePostgresUser: true
     username: talqo
@@ -61,7 +61,7 @@ docling:
   enabled: true
   image:
     repository: quay.io/docling-project/docling-serve-cpu
-    tag: v1.35.0
+    tag: v1.41.0
     pullPolicy: IfNotPresent
   # Required when docling.enabled=false.
   externalUrl: ""

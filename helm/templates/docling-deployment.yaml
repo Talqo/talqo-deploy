@@ -33,6 +33,13 @@ spec:
         - name: docling
           image: {{ printf "%s:%s" .Values.docling.image.repository .Values.docling.image.tag | quote }}
           imagePullPolicy: {{ .Values.docling.image.pullPolicy }}
+          env:
+            - name: DOCLING_SERVE_ALLOWED_PIPELINES
+              value: standard
+            - name: DOCLING_SERVE_ENABLE_CALLBACKS
+              value: "false"
+            - name: DOCLING_SERVE_IDLE_UNLOAD_SECONDS
+              value: "300"
           ports:
             - name: http
               containerPort: 5001

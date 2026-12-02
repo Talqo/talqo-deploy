@@ -1,6 +1,6 @@
 # Talqo on Kubernetes (Helm)
 
-Talqo, Postgres with pgvector 0.8.7 (Bitnami subchart), and Docling as one chart. Mirrors `docker-compose/` defaults.
+Talqo, PostgreSQL 18.7 with pgvector 0.8.7 (Bitnami subchart), and Docling as one chart. Mirrors `docker-compose/` defaults.
 
 Subchart tarballs are gitignored; fetch once after cloning:
 
@@ -68,8 +68,10 @@ config:
 Migrations run on start and are not reversible. Back up the database, then:
 
 ```sh
-helm upgrade talqo ./helm -n talqo --reuse-values --set image.tag='1.2.4'
+helm upgrade talqo ./helm -n talqo --reset-then-reuse-values --set image.tag='1.2.4'
 ```
+
+When upgrading to an image that ships a newer pgvector version, connect to the Talqo database as a database administrator after PostgreSQL is ready. Run `ALTER EXTENSION vector UPDATE;` and verify the installed version with `SELECT extversion FROM pg_extension WHERE extname = 'vector';`. For external PostgreSQL, have the database administrator install the newer pgvector package first.
 
 ## Gotchas
 
