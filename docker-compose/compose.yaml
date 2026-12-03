@@ -19,7 +19,7 @@ services:
       - uploads:/data/uploads
 
   postgres:
-    image: pgvector/pgvector:0.8.6-pg18-trixie
+    image: pgvector/pgvector:0.8.7-pg18-trixie
     restart: always
     environment:
       POSTGRES_DB: talqo
@@ -37,8 +37,12 @@ services:
       - postgres-data:/var/lib/postgresql
 
   docling:
-    image: quay.io/docling-project/docling-serve-cpu:v1.35.0
+    image: quay.io/docling-project/docling-serve-cpu:v1.41.0
     restart: always
+    environment:
+      DOCLING_SERVE_ALLOWED_PIPELINES: standard
+      DOCLING_SERVE_ENABLE_CALLBACKS: 'false'
+      DOCLING_SERVE_IDLE_UNLOAD_SECONDS: '300'
 
 volumes:
   postgres-data:
